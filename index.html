@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeSim Ready Reckoner</title>
+<link rel="stylesheet" href="styles.css">
+<link id="gfont-Inter" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap">
+</head>
+<body>
+<div class="app">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="hdr">
+    <div class="hdr__logos">
+      <img src="assets/logo-che.png" alt="Centre for Health Economics">
+      <img class="york" src="assets/logo-york.png" alt="University of York">
+    </div>
+    <div class="hdr__rule"></div>
+    <div class="hdr__brand">
+      <span class="hdr__eyebrow" style="color: rgb(40, 111, 191); font-family: Inter; font-size: 15px; font-weight: 600; text-transform: none">LifeSim</span>
+      <span class="hdr__title" style="color: rgb(40, 111, 191)">Ready <b style="font-weight: 300">Reckoner</b></span>
+    </div>
+    <div class="hdr__spacer"></div>
+    <div class="hdr__actions">
+      <button class="iconbtn" id="aboutBtn"></button>
+      <button class="iconbtn" id="refBtn"></button>
+    </div>
+  </header>
+
+  <!-- ===================== BODY ===================== -->
+  <div class="body">
+
+    <!-- ---------- INPUT MENU ---------- -->
+    <aside class="panel">
+      <div class="panel__head" style="background-color: rgb(40, 111, 191)"><span id="panelIcon"></span><h2>Input Menu</h2></div>
+      <div class="panel__body">
+
+        <!-- Primary Effect -->
+        <div class="acc open" id="primaryAcc">
+          <button class="acc__head" id="primaryHead" type="button">
+            <span class="acc__chev" id="primaryChev"></span>
+            <span class="acc__label"><span class="t">Primary Effect</span><span class="s" id="primaryCount">none selected</span></span>
+            <span class="acc__info" id="primaryInfo" role="button" aria-label="Definitions"></span>
+          </button>
+          <div class="acc__panel">
+            <div id="primaryOptions"></div>
+          </div>
+        </div>
+
+        <!-- Comparator Effects -->
+        <div class="acc" id="compAcc">
+          <button class="acc__head" id="compHead" type="button">
+            <span class="acc__chev" id="compChev"></span>
+            <span class="acc__label"><span class="t">Comparator Effects</span><span class="s">up to four</span></span>
+            <span class="acc__info" id="compInfo" role="button" aria-label="Definitions"></span>
+          </button>
+          <div class="acc__panel">
+            <div class="acc__meta">
+              <span class="acc__count" id="compCount"></span>
+              <button class="acc__clear" id="clearComp" type="button">Clear</button>
+            </div>
+            <div id="comparatorOptions"></div>
+          </div>
+        </div>
+
+      </div>
+      <div class="panel__actions">
+        <button class="btn btn--primary" id="genBtn" type="button"></button>
+        <button class="btn btn--ghost" id="dlBtn" type="button"></button>
+      </div>
+    </aside>
+
+    <!-- ---------- MAIN PANEL ---------- -->
+    <main class="main">
+      <nav class="tabs" id="tabsBar" aria-label="Result tabs"></nav>
+      <div id="mainContent"></div>
+    </main>
+
+  </div>
+</div>
+
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="100" height="100" rx="18" fill="#286FBF"/>
+    <rect x="30" y="22" width="40" height="56" rx="6" fill="#fff"/>
+    <rect x="36" y="30" width="28" height="10" rx="2" fill="#286FBF" opacity="0.25"/>
+    <circle cx="41" cy="52" r="3.4" fill="#286FBF"/>
+    <circle cx="50" cy="52" r="3.4" fill="#286FBF"/>
+    <circle cx="59" cy="52" r="3.4" fill="#286FBF"/>
+    <circle cx="41" cy="62" r="3.4" fill="#286FBF"/>
+    <circle cx="50" cy="62" r="3.4" fill="#286FBF"/>
+    <circle cx="59" cy="62" r="3.4" fill="#1F8A5B"/>
+  </svg>
+</template>
+
+<!-- ===================== MODAL / TOAST ===================== -->
+<div class="scrim" id="scrim" aria-modal="true" role="dialog"></div>
+<div class="toast" id="toast"></div>
+<div id="tweaks-root"></div>
+
+<script src="content.js"></script>
+<script src="data-main.js"></script>
+<script src="data-main-table.js"></script>
+<script src="data-lifetime.js"></script>
+<script src="data-subgroup.js"></script>
+<script src="discount.js"></script>
+<script src="app.js"></script>
+<script src="chart.js"></script>
+
+<!-- Tweaks panel (React island; controls the vanilla page via window.RR) -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="tweaks-app.jsx"></script>
+</body>
+</html>
+
+<style id="__om-edit-overrides">
+#tabsBar >.active { background-color: rgb(40, 111, 191) !important }
+:is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,blockquote,figcaption,label,span,a,em,strong,small,td,th,caption) >b >b { font-weight: 400 !important }
+:is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,blockquote,figcaption,label,span,a,em,strong,small,td,th,caption) >b >b { font-weight: 100 !important }
+:is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,blockquote,figcaption,label,span,a,em,strong,small,td,th,caption) >b >b { font-weight: 200 !important }
+:is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,blockquote,figcaption,label,span,a,em,strong,small,td,th,caption) >b >b { font-weight: 400 !important }
+:is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,blockquote,figcaption,label,span,a,em,strong,small,td,th,caption) >b >b { font-weight: 300 !important }
+</style>
